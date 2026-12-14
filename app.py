@@ -40,6 +40,16 @@ st.success("Data Cleaning Completed!")
 st.write("Cleaned Dataset Shape:", df.shape)
 st.write("Remaining Missing Values:")
 st.write(df.isnull().sum())
+# Feature Engineering
+st.subheader("Feature Engineering")
+
+if "loan_amnt" in df.columns and "loan_int_rate" in df.columns:
+    df["estimated_annual_interest"] = (
+        df["loan_amnt"] * df["loan_int_rate"] / 100
+    )
+
+st.success("Feature Engineering Completed!")
+st.dataframe(df.head())
 from sklearn.model_selection import train_test_split
 # Feature Encoding
 
